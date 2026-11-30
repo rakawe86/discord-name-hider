@@ -72,7 +72,7 @@ class HiderState
 
 static class Hider
 {
-    public const string Version = "1.5.3"; // bump for every release; the GitHub tag must be "v" + this
+    public const string Version = "1.5.4"; // bump for every release; the GitHub tag must be "v" + this
     const string Repo = "rakawe86/discord-name-hider";
     public const string DownloadPage = "https://github.com/" + Repo + "/releases/latest";
 
@@ -775,7 +775,7 @@ class PeopleList : Control
         var sw = ToggleRect(i);
         int tx = ax + a + pad + pad / 2, tw = (i == hover ? RemoveRect(i).X : sw.X) - tx - pad;
         var status = p.hidden && !dimmed ? "Hidden" : dimmed && p.hidden ? "Paused" : "Visible";
-        var sub = string.IsNullOrEmpty(p.label) ? status : status + "  Ãƒâ€šÃ‚Â·  " + p.label;
+        var sub = string.IsNullOrEmpty(p.label) ? status : status + "  ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·  " + p.label;
         int lineH = r.Height / 2;
         TextRenderer.DrawText(g, name, nameFont, new Rectangle(tx, r.Y + lineH / 6, tw, lineH), dimmed ? Theme.Muted : Theme.Text,
             TextFormatFlags.Left | TextFormatFlags.Bottom | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
@@ -1010,9 +1010,9 @@ class MainForm : Form
         bool hasDiscord = Hider.InstalledDiscords().Count > 0;
         // Never offer to "update" Discord to an older version than the one already installed.
         if (recheck) { needsUpdate = installed && Hider.NeedsUpdate() && !Hider.IsNewer(Hider.InstalledVersion(), Hider.Version); recheck = false; }
-        installBadge.Text = !hasDiscord ? "ÃƒÂ¢Ã¢â‚¬â€Ã‚Â  Discord app not found"
-            : needsUpdate ? "ÃƒÂ¢Ã¢â‚¬â€Ã‚Â  New version ready: click Update"
-            : installed ? "ÃƒÂ¢Ã¢â‚¬â€Ã‚Â  Active in Discord  Ãƒâ€šÃ‚Â·  v" + Hider.InstalledVersion() : "ÃƒÂ¢Ã¢â‚¬â€Ã‚Â  Not installed in Discord yet";
+        installBadge.Text = !hasDiscord ? "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â  Discord app not found"
+            : needsUpdate ? "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â  New version ready: click Update"
+            : installed ? "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â  Active in Discord  ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·  v" + Hider.InstalledVersion() : "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â  Not installed in Discord yet";
         installBadge.ForeColor = !hasDiscord ? Theme.Red : installed && !needsUpdate ? Theme.Green : Theme.Amber;
 
         bool primary = !installed || needsUpdate;

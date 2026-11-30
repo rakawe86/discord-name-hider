@@ -4,8 +4,8 @@ $ErrorActionPreference = "Stop"
 $env:Path += ";C:\Program Files\Git\cmd"
 
 $vencord = Join-Path $env:USERPROFILE "Vencord"
-# Pinned so every build uses the same, tested code. Bump it when Discord updates break Vencord (v1.15.19).
-$vencordCommit = "d086992fb674299a2fa05ac6432edc3a777389f3"
+# Pinned so every build uses the same, tested code. Bump it when Discord updates break Vencord (v1.15.20).
+$vencordCommit = "02579c42ad40e2beafe1fdab17e3ddcf81c57401"
 if (-not (Test-Path $vencord)) {
     git init -q $vencord
     git -C $vencord remote add origin https://github.com/Vendicated/Vencord.git # Vencord's build reads this
